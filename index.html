@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriella Walsh</title>
+<meta name="claude:search" content="Personal portfolio website for an engineer and painter. It shows mechanical engineering projects with photos and CAD, research case studies, and a filterable gallery of acrylic paintings and charcoal drawings with wall-label captions. Clean white and hydrangea-blue design, like an artist and engineer portfolio site.">
+<meta name="description" content="Gabriella Walsh: engineering projects and art portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1726);--ink:light-dark(#14192b,#eef2fa);--soft:light-dark(#4a5268,#b4bdd2);--blue:#2f5fae;--band:light-dark(#2f5fae,#1c3a6e);--pale:light-dark(#eaf0fa,#16213a);--acc:#e4572e;--line:light-dark(#d9e0ec,#2a3757)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:clamp(22px,2.4vw,27px);font-weight:500}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mark{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:650;text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em}
+.hero .lede{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.pair{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:end}
+.pair figure{margin:0}
+.pair img{border-radius:6px;box-shadow:0 18px 40px -18px rgba(20,30,60,.45);width:100%;object-fit:cover}
+.pair .a img{aspect-ratio:4/3.1}
+.pair .b img{aspect-ratio:3/4}
+figcaption{font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.4}
+figcaption b{color:var(--ink);font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:30px}
+.stats div{font-size:14px;color:var(--soft)}
+.stats strong{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;color:var(--ink);line-height:1.1}
+.eng{background:var(--band);color:#fff}
+.eng h2+p{color:#dbe6fa;max-width:44em;font-size:18px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:clamp(28px,4vw,48px);border-top:1px solid rgba(255,255,255,.25)}
+.proj:first-of-type{margin-top:28px}
+.proj:nth-of-type(even) .pics{order:2}
+.meta{color:#ffd2c3;font-size:14.5px;font-weight:500;margin:8px 0 12px}
+.proj p{color:#eef3fc;margin:0 0 12px}
+.proj ul{margin:0 0 12px;padding-left:20px;color:#eef3fc}
+.proj li{margin-bottom:5px}
+.proj li b{color:#fff}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.pics figure{margin:0;background:#fff;border-radius:6px;overflow:hidden}
+.pics figure.wide{grid-column:1/-1}
+.pics img{width:100%;height:auto;max-height:340px;object-fit:contain;background:#fff;cursor:zoom-in}
+.pics figcaption{color:#41495e;padding:6px 10px;margin:0;background:#fff}
+.impact{background:rgba(255,255,255,.12);border-radius:8px;padding:12px 14px;margin-top:6px}
+.impact b{color:#ffd2c3}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:28px}
+.case{background:var(--pale);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.case h3{font-size:20px}
+.case .when{font-size:14px;color:var(--blue);font-weight:600}
+:root[data-theme=dark] .case .when{color:#8fb2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .case .when{color:#8fb2ec}}
+.case p{margin:0;color:var(--soft);font-size:15.5px}
+.case img{border-radius:6px;background:#fff;max-height:200px;width:100%;object-fit:contain;cursor:zoom-in}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.group{margin-bottom:40px}
+.group h3{margin-bottom:6px}
+.group>p{color:var(--soft);margin:0 0 16px}
+.gallery{columns:4 240px;column-gap:18px}
+.gallery figure{break-inside:avoid;margin:0 0 22px}
+.gallery button{all:unset;cursor:zoom-in;display:block;width:100%}
+.gallery button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.gallery img{width:100%;border-radius:3px;box-shadow:0 10px 24px -14px rgba(20,30,60,.5)}
+.label{font-size:14px;line-height:1.45;margin-top:10px;color:var(--soft)}
+.label b{display:block;color:var(--ink);font-weight:600;font-style:italic}
+.notes{background:var(--pale)}
+.notes .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.notes p{color:var(--soft);font-size:17px;margin:12px 0 0}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
+footer p{margin:6px 0 0;opacity:.8}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:94vh}
+dialog::backdrop{background:rgba(8,12,24,.88)}
+dialog img{max-height:82vh;width:auto;margin:0 auto;border-radius:4px}
+dialog p{color:#fff;text-align:center;margin:12px 0 0;font-size:15px}
+dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#fff;color:#14192b;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 16px}
+@media(max-width:820px){.hero,.proj,.notes .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .pics{order:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="mark" href="#top">Gabriella Walsh</a>
+<nav aria-label="Sections"><a href="#engineering">Engineering</a><a href="#research">Research</a><a href="#art">Art</a><a href="#notes">Notes</a></nav></div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+<div>
+<h1>Gabriella Walsh</h1>
+<p class="lede">Mechanical engineer and artist. I design and build machines, and I paint and draw.</p>
+<p>Below are the systems I've designed, fabricated and tested, from an automated anodizing gantry to a cliff-climbing rover. After those come my acrylic paintings of Cape Cod and my charcoal portraits.</p>
+<div class="cta"><a class="btn" href="#engineering">See engineering work</a><a class="btn alt" href="#art">See the art</a></div>
+<div class="stats"><div><strong>4</strong>built projects</div><div><strong>7</strong>research &amp; case studies</div><div><strong>34</strong>paintings &amp; drawings</div></div>
+</div>
+<div class="pair">
+<figure class="a"><img src="img/art/image3.jpg" alt="Acrylic painting of blue hydrangeas on a bank above a calm bay with a sailboat"><figcaption><b>Hydrangeas by the Sea</b> Acrylic, 14 × 11 in</figcaption></figure>
+<figure class="b"><img src="img/eng/image11.jpg" alt="Gabriella standing beside a tall aluminum vertical-axis wind turbine on a campus walkway"><figcaption><b>Vertical axis wind turbine</b> Built for ENGS 174</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band eng" id="engineering"><div class="wrap">
+<h2>Engineering projects</h2>
+<p>Hands-on design and fabrication: CAD and analysis through machining, welding, 3D printing and testing.</p>
+<div id="projects"></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<h2>Case studies &amp; research</h2>
+<div class="cases" id="cases"></div>
+</div></section>
+
+<section class="band" id="art" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>Art</h2>
+<div class="filters" id="filters" role="group" aria-label="Filter art"></div>
+<div id="gallery"></div>
+</div></section>
+
+<section class="band notes" id="notes"><div class="wrap">
+<h2>Notes</h2>
+<div><p>A place for writing about works in progress, from new paintings to what I'm learning in the shop. The first posts are coming soon.</p></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div><div class="mark">Gabriella Walsh</div><p>Engineering &amp; art</p></div>
+<p>© <span id="yr"></span> Gabriella A. Walsh. All artwork and images are the artist's own.</p>
+</div></footer>
+
+<dialog id="box"><button type="button" id="close">Close</button><img id="boxImg" alt=""><p id="boxCap"></p></dialog>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E='img/eng/', A='img/art/';
+
+const projects=[
+{t:'Small-scale automated aluminum anodizing',m:'Fall 2024 – Winter 2025 · Mechanical lead · Sponsor: Lost Nation Research and Development',
+ p:'Anodizing makes aluminum more durable and lets it be colored, but small manufacturers face a gap. Outsourcing means batch minimums and long lead times, and anodizing by hand exposes workers to hazardous chemicals. As mechanical lead, I designed and built a 3-axis gantry that automates the process in-house, so a shop can safely process up to 6 kg of parts while its people focus on higher-value work.',
+ c:[['Mechanical design','Full SolidWorks CAD model with load calculations for a 6 kg aluminum rack plus power supply integration'],['Structural engineering','Selected a T-slotted framing system; designed custom gantry plates and the Z-axis assembly for chemical bath immersion cycles'],['Fabrication and iteration','Built the prototype, found structural weaknesses in testing, and implemented improvements'],['Integration','Worked with the sponsor\'s temperature-control team so bath regulation fit the system'],['Documentation','Wrote a 20+ page assembly manual that cut the sponsor\'s setup time']],
+ x:'Runs custom G-code from the Anodizing Program calibration software, driven through OpenBuilds. Off-the-shelf parts plus custom elements keep it accessible and affordable.',
+ i:'Eliminated hazardous manual labor and cut cost and lead time compared with outsourcing.',
+ f:[['image2.jpg','Gantry at Lost Nation with chemical baths and rinse buckets','wide'],['image3.jpg','SolidWorks assembly'],['image4.jpg','Z-axis and gantry plates'],['image5.jpg','Rack moving to the anodizing stage'],['image6.jpg','Fully anodized parts after a 2.5-hour cycle'],['image7.jpg','Page from the assembly manual','wide']]},
+{t:'Terrain rover: "The Designated Driver"',m:'Fall 2024 · Team · ENGS 76: Machine Engineering',
+ p:'A remote-controlled rover built to cross rough terrain, collect objects and climb a vertical cliff within strict size and time limits. Our team finished the full mission course in 5 minutes 32 seconds, retrieved every game object and scaled the ridge.',
+ c:[['Gripper','Co-developed a parallel 4-bar linkage gripper; 3D printed and assembled the servo-driven system that grasps cubes, batteries and irregular objects'],['Gearbox','Fabricated a worm-spur two-stage gearbox housing from laser-cut plywood, bolt-together for fast iteration'],['Fabrication','3D printers, laser cutters and machine shop tools for wheels, chassis and gripper parts'],['Winch','Assembled the dual-servo winch for the cliff climb']],
+ x:'16 × 16 in box chassis, 7.8 lb, with spiral flex wheels, a high-torque worm-spur gearbox (about 1 ft/s) and an extending gripper arm with FEA-checked deflection. The first TPU tires deflected over 3 mm, so I redesigned the wheels with spiral radiating walls in rigid PLA: no supports, faster prints, same grip.',
+ i:'Fall 2025: Teaching assistant for the course. Mentored 8 robotics design teams through concept, CAD and fabrication, led SolidWorks sessions and ran design reviews.',
+ f:[['image8.jpg','Full rover assembly','wide'],['image9.jpg','Engineering drawing'],['image10.jpg','Gearbox, exploded view']]},
+{t:'Vertical axis wind turbine for emergency power',m:'Fall 2024 · Team · ENGS 174: Energy Utilization',
+ p:'A low-cost Savonius turbine designed as an emergency power source for rural communities, sized for New England\'s gusty, ground-level winds. The design starts on its own and works in low, turbulent wind.',
+ c:[['CNC machining and welding','Co-machined aluminum hubs on the CNC mill and lathe; welded the two sheet rotors to hubs on a 3 m steel shaft'],['Drivetrain','Designed the gear reduction from rotor to a permanent magnet generator for USB charging'],['CAD','Full SolidWorks assembly: rotor geometry, hubs, shaft mounting and gears'],['Performance','Used Dartmouth weather station data (8–12 mph averages, high turbulence) to size the rotor and gear ratios']],
+ x:'Salvaged generator, bearings and structural steel keep the cost low, and bolt-together construction allows repairs in the field without special tools. Output is 5 V USB for charging devices directly.',
+ f:[['image12.jpg','Machining a hub on the lathe'],['image13.jpg','Rotor hub and gearing']]},
+{t:'Anonymous STD test dispenser',m:'Fall 2022 · Team of 4 · ENGS 21: Introduction to Engineering · Treasurer & mechanical engineer',
+ p:'An automated, vending-style dispenser that makes at-home STD test kits anonymous and available around the clock on campus, removing the barriers of stigma and clinic hours.',
+ c:[['Mechanical design','Gravity-fed dispensing mechanism in SolidWorks with payment-activated release, in a compact enclosure'],['Prototyping','3D printed a working prototype of the mechanism and interface'],['Budget','Managed the project budget and compared bulk test kits against campus health service costs'],['Reports','Co-wrote the design, feasibility and implementation reports']],
+ x:'Anonymous payment, a tamper-resistant enclosure, 24/7 access and room for several kit types (HIV, chlamydia, gonorrhea).',
+ f:[['image14.jpg','Working dispenser'],['image15.jpg','CAD prototype']]}
+];
+
+const cases=[
+{t:'Diamond lattice optimization for piezoelectric energy harvesting',w:'Fall 2024 · Intermediate Solid Mechanics · with Chingpheng Phoun',p:'Modeled 20 parametric 3D-printed diamond lattices (2×2×2 to 6×6×6 cells, 0–0.5 mm fillets) and ran nonlinear FEA in compression. Large fillets cut stress 43% in 2×2×2 lattices but barely mattered at 6×6×6, and small fillets raised stress 11% at 4×4×4. The best fillet radius has to scale with cell size.',k:['SolidWorks','FEA','Mesh optimization','Data visualization'],img:'image16.jpg'},
+{t:'Additive manufacturing of tennis racket grommets',w:'Fall 2025 · Fundamentals of Additive Manufacturing · with Xander Barber',p:'Evaluated 3D printing as a replacement for injection-molded grommets on discontinued rackets, where 100–500 units a year can\'t justify $8,000–$25,000 tooling. Compared MJF and SLS, chose PA11 nylon for ±0.2 mm tolerance under 40–70 lb string tension, and built a break-even framework.',k:['Manufacturing economics','Material selection','DfAM']},
+{t:'Hydrogen fuel cell bus fleet optimization',w:'Fall 2024 · ENGS 175: Energy Optimization',p:'Multi-objective model for AC Transit\'s move from a mostly diesel fleet (about 630 buses) to 100% hydrogen fuel cell buses by 2040. It balances refueling station placement, clean hydrogen sourcing and capital timing, and puts air quality in disadvantaged communities first.',k:['Optimization','Infrastructure planning','Emissions modeling']},
+{t:'Three-point bending fracture tests of wood',w:'Spring 2025 · ENGS 230: Solid Mechanics · with Tuna Ozturk',p:'Measured fracture toughness (K_IC) and fracture energy (G_F) of wood with grain perpendicular and parallel to the crack, using linear elastic fracture mechanics to explain why cracks follow the grain.',k:['Experimental testing','Fracture mechanics','Materials characterization']},
+{t:'GE9X heat exchanger: an additive manufacturing case study',w:'Fall 2025 · ENGS 199.15: Additive Manufacturing',p:'How GE turned a 163-part heat exchanger into one 3D-printed aluminum part: 40% lighter, 162 fewer joints, one 45–60 hour print. Compared DMLM with electron beam melting and explained why DMLM wins for aluminum F357.',k:['Process selection','Materials analysis','DfAM']},
+{t:'Delta flight delays: will I make the connection?',w:'Winter 2025 · ENGS 93: Statistical Methods in Engineering',p:'10,000 Monte Carlo runs on an 83-minute EGE→ATL→BOS connection gave a 44% chance of making it and 15–20% for the last Dartmouth Coach. A two-sample t-test found no significant difference in February delay rates between EGE and ATL (p = 0.69).',k:['MATLAB','Monte Carlo','Hypothesis testing']},
+{t:'Deuterium–hydrogen mass ratio by spectroscopy',w:'Spring 2024 · Experimental Physics · Middlebury College',p:'Measured Balmer line shifts with a 1.25 m Czerny-Turner spectrometer calibrated on mercury lines, and got a mass ratio of 1.99 ± 0.4, within one standard deviation of the accepted value.',k:['Spectroscopy','Error propagation','Precision measurement']}
+];
+
+const art=[
+['Cape Cod','Acrylic paintings of Massachusetts shores.',[['image6.jpg','Sunrise at Green Pond','Acrylic','18 × 14 in'],['image14.jpg','Beach House','Acrylic','14 × 11 in'],['image25.jpg','Sailing Vineyard Sound','Acrylic','14 × 18 in'],['image10.jpg','Day in the Life','Acrylic','16 × 24 in'],['image23.jpg','Nobska Lighthouse','Acrylic','18 × 14 in'],['image28.jpg','All Points from Falmouth','Acrylic','11 × 14 in']]],
+['Golf','',[['image32.jpg','A&M','Acrylic','18 × 24 in'],['image11.jpg','TPC Sawgrass – Stadium Course','Acrylic','14 × 18 in']]],
+['Flowers','',[['image9.jpg','Hydrangeas in the Cape','Acrylic','11 × 7 in'],['image35.jpg','Petals Cape Cod','Acrylic','14 × 11 in'],['image3.jpg','Hydrangeas by the Sea','Acrylic','14 × 11 in']]],
+['Colors','',[['image22.jpg','Scarlet Macaw','Acrylic','8 × 11 in'],['image7.jpg','JP','Acrylic','8 × 11 in']]],
+['Surrealist','A three-part series in fluid acrylics, and more.',[['image19.jpg','Lone Seagull (Part 1 of 3)','Fluid acrylics','8 × 10 in'],['image31.jpg','Ocean Birds (Part 2 of 3)','Fluid acrylics','12 × 12 in'],['image34.jpg','Sailing Skies (Part 3 of 3)','Fluid acrylics','14 × 11 in'],['image17.jpg','Oliver','Acrylic','14 × 11 in'],['image20.jpg','The Ski Necessities','Acrylic','14 × 11 in']]],
+['Charcoal: icons','',[['image18.jpg','Nelson Mandela','Charcoal','24 × 18 in'],['image1.jpg','Albert','Charcoal','10 × 14 in'],['image24.jpg','Marilyn','Charcoal','10 × 14 in'],['image8.jpg','Audrey Hepburn','Charcoal','10 × 14 in'],['image27.jpg','Einstein','Charcoal','10 × 14 in']]],
+['Charcoal: Sexy Cigarettes','',[['image4.jpg','Matthew','Charcoal','12 × 18 in'],['image16.jpg','Leonardo','Charcoal','10 × 14 in'],['image13.jpg','William','Charcoal','14 × 22 in']]],
+['Charcoal: The Series','',[['image33.jpg','Who\u2019s There?','Charcoal','24 × 10 in'],['image21.jpg','Not Fast Enough','Charcoal','24 × 10 in'],['image29.jpg','We Need a Bigger Boat','Charcoal','24 × 10 in'],['image26.jpg','Out West','Charcoal','14 × 24 in'],['image30.jpg','Gone','Charcoal','14 × 24 in'],['image15.jpg','Cruising','Charcoal','14 × 24 in'],['image5.jpg','Rudy','Charcoal','14 × 24 in']]],
+['Projects','',[['image12.jpg','Eye of the Tiger','Scratched','11 × 14 in'],['image2.jpg','WALSH','Nautical flags on wooden boards','']]]
+];
+
+const fig=([f,c,w])=>`<figure class="${w||''}"><img src="${E+f}" alt="${esc(c)}" loading="lazy" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`;
+document.getElementById('projects').innerHTML=projects.map(p=>`<article class="proj"><div><h3>${esc(p.t)}</h3><div class="meta">${esc(p.m)}</div><p>${esc(p.p)}</p><ul>${p.c.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul><p>${esc(p.x)}</p>${p.i?`<div class="impact"><b>${p.t.startsWith('Terrain')?'Since then':'Impact'}:</b> ${esc(p.i)}</div>`:''}</div><div class="pics">${p.f.map(fig).join('')}</div></article>`).join('');
+
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case">${c.img?`<img src="${E+c.img}" alt="${esc(c.t)}" loading="lazy" data-cap="${esc(c.t)}">`:''}<div class="when">${esc(c.w)}</div><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p><div class="tags">${c.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div></article>`).join('');
+
+const cats=['All','Paintings','Charcoal','Projects'];
+const kind=n=>n.startsWith('Charcoal')?'Charcoal':n==='Projects'?'Projects':'Paintings';
+const filters=document.getElementById('filters'), gal=document.getElementById('gallery');
+filters.innerHTML=cats.map((c,i)=>`<button type="button" id="f-${c.toLowerCase()}" aria-pressed="${i===0}">${c}</button>`).join('');
+const draw=sel=>{gal.innerHTML=art.filter(([n])=>sel==='All'||kind(n)===sel).map(([n,d,items])=>`<div class="group"><h3>${esc(n)}</h3>${d?`<p>${esc(d)}</p>`:''}<div class="gallery">${items.map(([f,t,m,s])=>{const cap=[t,m,s].filter(Boolean).join(', ');return `<figure><button type="button" aria-label="Enlarge ${esc(t)}"><img src="${A+f}" alt="${esc(t)}, ${esc(m)}" loading="lazy" data-cap="${esc('Gabriella A. Walsh. '+cap)}"></button><div class="label"><b>${esc(t)}</b>${esc([m,s].filter(Boolean).join(', '))}</div></figure>`}).join('')}</div></div>`).join('')};
+draw('All');
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)});
+
+const box=document.getElementById('box'),bi=document.getElementById('boxImg'),bc=document.getElementById('boxCap');
+document.addEventListener('click',e=>{const img=e.target.closest('button')?.querySelector('img[data-cap]')||(e.target.matches('img[data-cap]')?e.target:null);if(!img||box.open)return;bi.src=img.src;bi.alt=img.alt;bc.textContent=img.dataset.cap;box.showModal()});
+document.getElementById('close').addEventListener('click',()=>box.close());
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
