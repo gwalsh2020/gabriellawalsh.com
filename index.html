@@ -115,7 +115,7 @@ dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;
 <div class="stats"><div><strong>4</strong>built projects</div><div><strong>7</strong>research &amp; case studies</div><div><strong>34</strong>paintings &amp; drawings</div></div>
 </div>
 <div class="pair">
-<figure class="a"><img src="img/art/image3.jpg" alt="Acrylic painting of blue hydrangeas on a bank above a calm bay with a sailboat"><figcaption><b>Hydrangeas by the Sea</b> Acrylic, 14 × 11 in</figcaption></figure>
+<figure class="a"><img src="img/art/paint-11.jpg" alt="Acrylic painting of blue hydrangeas on a bank above a calm bay with a sailboat"><figcaption><b>Hydrangeas by the Sea</b> Acrylic, 14 × 11 in</figcaption></figure>
 <figure class="b"><img src="img/eng/image11.jpg" alt="Gabriella standing beside a tall aluminum vertical-axis wind turbine on a campus walkway"><figcaption><b>Vertical axis wind turbine</b> Built for ENGS 174</figcaption></figure>
 </div>
 </div></section>
@@ -161,7 +161,7 @@ const projects=[
  c:[['Mechanical design','Full SolidWorks CAD model with load calculations for a 6 kg aluminum rack plus power supply integration'],['Structural engineering','Selected a T-slotted framing system; designed custom gantry plates and the Z-axis assembly for chemical bath immersion cycles'],['Fabrication and iteration','Built the prototype, found structural weaknesses in testing, and implemented improvements'],['Integration','Worked with the sponsor\'s temperature-control team so bath regulation fit the system'],['Documentation','Wrote a 20+ page assembly manual that cut the sponsor\'s setup time']],
  x:'Runs custom G-code from the Anodizing Program calibration software, driven through OpenBuilds. Off-the-shelf parts plus custom elements keep it accessible and affordable.',
  i:'Eliminated hazardous manual labor and cut cost and lead time compared with outsourcing.',
- f:[['image2.jpg','Gantry at Lost Nation with chemical baths and rinse buckets','wide'],['image3.jpg','SolidWorks assembly'],['image4.jpg','Z-axis and gantry plates'],['image5.jpg','Rack moving to the anodizing stage'],['image6.jpg','Fully anodized parts after a 2.5-hour cycle'],['image7.jpg','Page from the assembly manual','wide']]},
+ f:[['image2.jpg','Gantry at Lost Nation with chemical baths and rinse buckets','wide'],['image3.jpg','SolidWorks assembly'],['image4.jpg','Z-axis and gantry plates'],['rack-gantry.jpg','Rack moving to the anodizing stage'],['rack-anodized.jpg','Fully anodized parts after a 2.5-hour cycle'],['image7.jpg','Page from the assembly manual','wide']]},
 {t:'Terrain rover: "The Designated Driver"',m:'Fall 2024 · Team · ENGS 76: Machine Engineering',
  p:'A remote-controlled rover built to cross rough terrain, collect objects and climb a vertical cliff within strict size and time limits. Our team finished the full mission course in 5 minutes 32 seconds, retrieved every game object and scaled the ridge.',
  c:[['Gripper','Co-developed a parallel 4-bar linkage gripper; 3D printed and assembled the servo-driven system that grasps cubes, batteries and irregular objects'],['Gearbox','Fabricated a worm-spur two-stage gearbox housing from laser-cut plywood, bolt-together for fast iteration'],['Fabrication','3D printers, laser cutters and machine shop tools for wheels, chassis and gripper parts'],['Winch','Assembled the dual-servo winch for the cliff climb']],
@@ -191,15 +191,15 @@ const cases=[
 ];
 
 const art=[
-['Cape Cod','Acrylic paintings of Massachusetts shores.',[['image6.jpg','Sunrise at Green Pond','Acrylic','18 × 14 in'],['image14.jpg','Beach House','Acrylic','14 × 11 in'],['image25.jpg','Sailing Vineyard Sound','Acrylic','14 × 18 in'],['image10.jpg','Day in the Life','Acrylic','16 × 24 in'],['image23.jpg','Nobska Lighthouse','Acrylic','18 × 14 in'],['image28.jpg','All Points from Falmouth','Acrylic','11 × 14 in']]],
-['Golf','',[['image32.jpg','A&M','Acrylic','18 × 24 in'],['image11.jpg','TPC Sawgrass – Stadium Course','Acrylic','14 × 18 in']]],
-['Flowers','',[['image9.jpg','Hydrangeas in the Cape','Acrylic','11 × 7 in'],['image35.jpg','Petals Cape Cod','Acrylic','14 × 11 in'],['image3.jpg','Hydrangeas by the Sea','Acrylic','14 × 11 in']]],
-['Colors','',[['image22.jpg','Scarlet Macaw','Acrylic','8 × 11 in'],['image7.jpg','JP','Acrylic','8 × 11 in']]],
-['Surrealist','A three-part series in fluid acrylics, and more.',[['image19.jpg','Lone Seagull (Part 1 of 3)','Fluid acrylics','8 × 10 in'],['image31.jpg','Ocean Birds (Part 2 of 3)','Fluid acrylics','12 × 12 in'],['image34.jpg','Sailing Skies (Part 3 of 3)','Fluid acrylics','14 × 11 in'],['image17.jpg','Oliver','Acrylic','14 × 11 in'],['image20.jpg','The Ski Necessities','Acrylic','14 × 11 in']]],
-['Charcoal: icons','',[['image18.jpg','Nelson Mandela','Charcoal','24 × 18 in'],['image1.jpg','Albert','Charcoal','10 × 14 in'],['image24.jpg','Marilyn','Charcoal','10 × 14 in'],['image8.jpg','Audrey Hepburn','Charcoal','10 × 14 in'],['image27.jpg','Einstein','Charcoal','10 × 14 in']]],
-['Charcoal: Sexy Cigarettes','',[['image4.jpg','Matthew','Charcoal','12 × 18 in'],['image16.jpg','Leonardo','Charcoal','10 × 14 in'],['image13.jpg','William','Charcoal','14 × 22 in']]],
-['Charcoal: The Series','',[['image33.jpg','Who\u2019s There?','Charcoal','24 × 10 in'],['image21.jpg','Not Fast Enough','Charcoal','24 × 10 in'],['image29.jpg','We Need a Bigger Boat','Charcoal','24 × 10 in'],['image26.jpg','Out West','Charcoal','14 × 24 in'],['image30.jpg','Gone','Charcoal','14 × 24 in'],['image15.jpg','Cruising','Charcoal','14 × 24 in'],['image5.jpg','Rudy','Charcoal','14 × 24 in']]],
-['Projects','',[['image12.jpg','Eye of the Tiger','Scratched','11 × 14 in'],['image2.jpg','WALSH','Nautical flags on wooden boards','']]]
+['Cape Cod','Acrylic paintings of Massachusetts shores.',[['image6.jpg','Sunrise at Green Pond','Acrylic','18 × 14 in'],['image14.jpg','Beach House','Acrylic','14 × 11 in'],['paint-3.jpg','Sailing Vineyard Sound','Acrylic','14 × 18 in'],['image10.jpg','Day in the Life','Acrylic','16 × 24 in'],['image23.jpg','Nobska Lighthouse','Acrylic','18 × 14 in'],['paint-6.jpg','All Points from Falmouth','Acrylic','11 × 14 in']]],
+['Golf','',[['image32.jpg','A&M','Acrylic','18 × 24 in'],['paint-8.jpg','TPC Sawgrass – Stadium Course','Acrylic','14 × 18 in']]],
+['Flowers','',[['paint-9.jpg','Hydrangeas in the Cape','Acrylic','11 × 7 in'],['paint-10.jpg','Petals Cape Cod','Acrylic','14 × 11 in'],['paint-11.jpg','Hydrangeas by the Sea','Acrylic','14 × 11 in']]],
+['Colors','',[['paint-12.jpg','Scarlet Macaw','Acrylic','8 × 11 in'],['paint-13.jpg','JP','Acrylic','8 × 11 in']]],
+['Surrealist','A three-part series in fluid acrylics, and more.',[['image19.jpg','Lone Seagull (Part 1 of 3)','Fluid acrylics','8 × 10 in'],['image31.jpg','Ocean Birds (Part 2 of 3)','Fluid acrylics','12 × 12 in'],['paint-16.jpg','Sailing Skies (Part 3 of 3)','Fluid acrylics','14 × 11 in'],['paint-17.jpg','Oliver','Acrylic','14 × 11 in'],['image20.jpg','The Ski Necessities','Acrylic','14 × 11 in']]],
+['Charcoal: icons','',[['charcoal-1.jpg','Nelson Mandela','Charcoal','24 × 18 in'],['image1.jpg','Albert','Charcoal','10 × 14 in'],['charcoal-3.jpg','Marilyn','Charcoal','10 × 14 in'],['charcoal-4.jpg','Audrey Hepburn','Charcoal','10 × 14 in'],['charcoal-5.jpg','Einstein','Charcoal','10 × 14 in']]],
+['Charcoal: Sexy Cigarettes','',[['charcoal-6.jpg','Matthew','Charcoal','12 × 18 in'],['charcoal-7.jpg','Leonardo','Charcoal','10 × 14 in'],['image13.jpg','William','Charcoal','14 × 22 in']]],
+['Charcoal: The Series','',[['charcoal-9.jpg','Who\u2019s There?','Charcoal','24 × 10 in'],['charcoal-10.jpg','Not Fast Enough','Charcoal','24 × 10 in'],['charcoal-11.jpg','We Need a Bigger Boat','Charcoal','24 × 10 in'],['charcoal-12.jpg','Out West','Charcoal','14 × 24 in'],['charcoal-13.jpg','Gone','Charcoal','14 × 24 in'],['charcoal-14.jpg','Cruising','Charcoal','14 × 24 in'],['image5.jpg','Rudy','Charcoal','14 × 24 in']]],
+['Projects','',[['projects-1.jpg','Eye of the Tiger','Scratched','11 × 14 in'],['projects-2.jpg','WALSH','Nautical flags on wooden boards','']]]
 ];
 
 const fig=([f,c,w])=>`<figure class="${w||''}"><img src="${E+f}" alt="${esc(c)}" loading="lazy" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`;
