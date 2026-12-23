@@ -87,6 +87,7 @@ figcaption b{color:var(--ink);font-weight:600}
 .gallery img{width:100%;border-radius:3px;box-shadow:0 10px 24px -14px rgba(20,30,60,.5)}
 .label{font-size:14px;line-height:1.45;margin-top:10px;color:var(--soft)}
 .label b{display:block;color:var(--ink);font-weight:600;font-style:italic}
+.label .note{display:block;margin-top:4px;color:var(--ink)}
 .notes{background:var(--pale)}
 .notes .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
 .notes p{color:var(--soft);font-size:17px;margin:12px 0 0}
@@ -110,9 +111,9 @@ dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;
 <div>
 <h1>Gabriella Walsh</h1>
 <p class="lede">Mechanical engineer and artist. I design and build machines, and I paint and draw.</p>
-<p>Below are the systems I've designed, fabricated and tested, from an automated anodizing gantry to a cliff-climbing rover. After those come my acrylic paintings of Cape Cod and my charcoal portraits.</p>
+<p>Below are the systems I've designed, fabricated and tested, from an automated anodizing gantry to a cliff-climbing rover. After those come my art collections, from coastal New England paintings to charcoal portraits and pieces made with shells.</p>
 <div class="cta"><a class="btn" href="#engineering">See engineering work</a><a class="btn alt" href="#art">See the art</a></div>
-<div class="stats"><div><strong>4</strong>built projects</div><div><strong>7</strong>research &amp; case studies</div><div><strong>34</strong>paintings &amp; drawings</div></div>
+<div class="stats"><div><strong>4</strong>built projects</div><div><strong>7</strong>research &amp; case studies</div><div><strong id="artCount">45</strong>paintings &amp; drawings</div></div>
 </div>
 <div class="pair">
 <figure class="a"><img src="img/art/paint-11.jpg" alt="Acrylic painting of blue hydrangeas on a bank above a calm bay with a sailboat"><figcaption><b>Hydrangeas by the Sea</b> Acrylic, 14 × 11 in</figcaption></figure>
@@ -133,6 +134,7 @@ dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;
 
 <section class="band" id="art" style="border-top:1px solid var(--line)"><div class="wrap">
 <h2>Art</h2>
+<p style="color:var(--soft);max-width:40em;margin:10px 0 0">Collections grouped by theme. Pick one to see it on its own.</p>
 <div class="filters" id="filters" role="group" aria-label="Filter art"></div>
 <div id="gallery"></div>
 </div></section>
@@ -190,16 +192,18 @@ const cases=[
 {t:'Deuterium–hydrogen mass ratio by spectroscopy',w:'Spring 2024 · Experimental Physics · Middlebury College',p:'Measured Balmer line shifts with a 1.25 m Czerny-Turner spectrometer calibrated on mercury lines, and got a mass ratio of 1.99 ± 0.4, within one standard deviation of the accepted value.',k:['Spectroscopy','Error propagation','Precision measurement']}
 ];
 
+// Each collection: [name, filter chip, description, items]. Each item: [image file, title, medium, size, optional note].
 const art=[
-['Cape Cod','Acrylic paintings of Massachusetts shores.',[['paint-1.jpg','Sunrise at Green Pond','Acrylic','18 × 14 in'],['paint-2.jpg','Beach House','Acrylic','14 × 11 in'],['paint-3.jpg','Sailing Vineyard Sound','Acrylic','14 × 18 in'],['paint-4.jpg','Day in the Life','Acrylic','16 × 24 in'],['paint-5.jpg','Nobska Lighthouse','Acrylic','18 × 14 in'],['paint-6.jpg','All Points from Falmouth','Acrylic','11 × 14 in']]],
-['Golf','',[['paint-7.jpg','A&M','Acrylic','18 × 24 in'],['paint-8.jpg','TPC Sawgrass – Stadium Course','Acrylic','14 × 18 in']]],
-['Flowers','',[['paint-9.jpg','Hydrangeas in the Cape','Acrylic','11 × 7 in'],['paint-10.jpg','Petals Cape Cod','Acrylic','14 × 11 in'],['paint-11.jpg','Hydrangeas by the Sea','Acrylic','14 × 11 in']]],
-['Colors','',[['paint-12.jpg','Scarlet Macaw','Acrylic','8 × 11 in'],['paint-13.jpg','JP','Acrylic','8 × 11 in']]],
-['Surrealist','A three-part series in fluid acrylics, and more.',[['paint-14.jpg','Lone Seagull (Part 1 of 3)','Fluid acrylics','8 × 10 in'],['paint-15.jpg','Ocean Birds (Part 2 of 3)','Fluid acrylics','12 × 12 in'],['paint-16.jpg','Sailing Skies (Part 3 of 3)','Fluid acrylics','14 × 11 in'],['paint-17.jpg','Oliver','Acrylic','14 × 11 in'],['paint-18.jpg','The Ski Necessities','Acrylic','14 × 11 in']]],
-['Charcoal: icons','',[['charcoal-1.jpg','Nelson Mandela','Charcoal','24 × 18 in'],['charcoal-2.jpg','Albert','Charcoal','10 × 14 in'],['charcoal-3.jpg','Marilyn','Charcoal','10 × 14 in'],['charcoal-4.jpg','Audrey Hepburn','Charcoal','10 × 14 in'],['charcoal-5.jpg','Einstein','Charcoal','10 × 14 in']]],
-['Charcoal: Sexy Cigarettes','',[['charcoal-6.jpg','Matthew','Charcoal','12 × 18 in'],['charcoal-7.jpg','Leonardo','Charcoal','10 × 14 in'],['charcoal-8.jpg','William','Charcoal','14 × 22 in']]],
-['Charcoal: The Series','',[['charcoal-9.jpg','Who\u2019s There?','Charcoal','24 × 10 in'],['charcoal-10.jpg','Not Fast Enough','Charcoal','24 × 10 in'],['charcoal-11.jpg','We Need a Bigger Boat','Charcoal','24 × 10 in'],['charcoal-12.jpg','Out West','Charcoal','14 × 24 in'],['charcoal-13.jpg','Gone','Charcoal','14 × 24 in'],['charcoal-14.jpg','Cruising','Charcoal','14 × 24 in'],['charcoal-15.jpg','Rudy','Charcoal','14 × 24 in']]],
-['Projects','',[['projects-1.jpg','Eye of the Tiger','Scratched','11 × 14 in'],['projects-2.jpg','WALSH','Nautical flags on wooden boards','']]]
+['Earth is Art','Earth is Art','Sea life painted on canvas and plywood, and pieces built from shells I\u2019ve collected.',[['oyster-bed.jpg','Oyster Bed','Acrylic on canvas','8 × 10 in, 2026'],['raw-bar-revival.jpg','Raw Bar Revival','Acrylic on ½ in birch plywood','15.5 × 7.5 in'],['potted-reef.jpg','Potted Reef','Acrylic on panel','8 × 10 in'],['oyster-pool.jpg','Oyster Pool','Oyster shells on a woven background','18 × 18 in'],['we-are-all-patriots.jpg','We Are All Patriots','Paint and seashells on wood board','10.5 × 6 in','Two of my passions in one piece: the Patriots and shell collecting.']]],
+['Coastal New England','Coastal New England','Harbors, lighthouses and summer houses from Cape Cod to Maine.',[['paint-1.jpg','Sunrise at Green Pond','Acrylic','18 × 14 in'],['paint-2.jpg','Beach House','Acrylic','14 × 11 in'],['paint-3.jpg','Sailing Vineyard Sound','Acrylic','14 × 18 in'],['paint-4.jpg','Day in the Life','Acrylic','16 × 24 in'],['paint-5.jpg','Nobska Lighthouse','Acrylic','18 × 14 in'],['paint-6.jpg','All Points from Falmouth','Acrylic','11 × 14 in'],['magnolia.jpg','Magnolia','Acrylic on canvas','14 × 18 in','Wells Beach, Maine. A summer house painted so a well-loved place can stay close, wherever its people are.']]],
+['In Bloom','In Bloom','',[['paint-9.jpg','Hydrangeas in the Cape','Acrylic','11 × 7 in'],['paint-10.jpg','Petals Cape Cod','Acrylic','14 × 11 in'],['paint-11.jpg','Hydrangeas by the Sea','Acrylic','14 × 11 in'],['hydrangea.jpg','Hydrangea','Acrylic on canvas','7 × 7 in']]],
+['Americana & Sport','Americana & Sport','',[['250-years.jpg','250 Years of Independence','Acrylic on wood','5 × 12 in','Inspired by the new Massachusetts license plate.'],['paint-7.jpg','A&M','Acrylic','18 × 24 in'],['paint-8.jpg','TPC Sawgrass – Stadium Course','Acrylic','14 × 18 in'],['paint-18.jpg','The Ski Necessities','Acrylic','14 × 11 in']]],
+['Shore Birds','Shore Birds','A three-part series in fluid acrylics.',[['paint-14.jpg','Lone Seagull (Part 1 of 3)','Fluid acrylics','8 × 10 in'],['paint-15.jpg','Ocean Birds (Part 2 of 3)','Fluid acrylics','12 × 12 in'],['paint-16.jpg','Sailing Skies (Part 3 of 3)','Fluid acrylics','14 × 11 in']]],
+['Color Studies','Color Studies','',[['paint-12.jpg','Scarlet Macaw','Acrylic','8 × 11 in'],['paint-13.jpg','JP','Acrylic','8 × 11 in'],['paint-17.jpg','Oliver','Acrylic','14 × 11 in']]],
+['Charcoal: Icons','Charcoal','',[['charcoal-1.jpg','Nelson Mandela','Charcoal','24 × 18 in'],['charcoal-2.jpg','Albert','Charcoal','10 × 14 in'],['charcoal-3.jpg','Marilyn','Charcoal','10 × 14 in'],['charcoal-4.jpg','Audrey Hepburn','Charcoal','10 × 14 in'],['charcoal-5.jpg','Einstein','Charcoal','10 × 14 in']]],
+['Charcoal: Sexy Cigarettes','Charcoal','',[['charcoal-6.jpg','Matthew','Charcoal','12 × 18 in'],['charcoal-7.jpg','Leonardo','Charcoal','10 × 14 in'],['charcoal-8.jpg','William','Charcoal','14 × 22 in']]],
+['Charcoal: The Series','Charcoal','',[['charcoal-9.jpg','Who\u2019s There?','Charcoal','24 × 10 in'],['charcoal-10.jpg','Not Fast Enough','Charcoal','24 × 10 in'],['charcoal-11.jpg','We Need a Bigger Boat','Charcoal','24 × 10 in'],['charcoal-12.jpg','Out West','Charcoal','14 × 24 in'],['charcoal-13.jpg','Gone','Charcoal','14 × 24 in'],['charcoal-14.jpg','Cruising','Charcoal','14 × 24 in'],['charcoal-15.jpg','Rudy','Charcoal','14 × 24 in']]],
+['Mixed Media','Mixed Media','',[['projects-1.jpg','Eye of the Tiger','Scratched','11 × 14 in'],['projects-2.jpg','WALSH','Nautical flags on wooden boards','']]]
 ];
 
 const fig=([f,c,w])=>`<figure class="${w||''}"><img src="${E+f}" alt="${esc(c)}" loading="lazy" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`;
@@ -207,12 +211,12 @@ document.getElementById('projects').innerHTML=projects.map(p=>`<article class="p
 
 document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case">${c.img?`<img src="${E+c.img}" alt="${esc(c.t)}" loading="lazy" data-cap="${esc(c.t)}">`:''}<div class="when">${esc(c.w)}</div><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p><div class="tags">${c.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div></article>`).join('');
 
-const cats=['All','Paintings','Charcoal','Projects'];
-const kind=n=>n.startsWith('Charcoal')?'Charcoal':n==='Projects'?'Projects':'Paintings';
+const cats=['All',...new Set(art.map(c=>c[1]))];
 const filters=document.getElementById('filters'), gal=document.getElementById('gallery');
-filters.innerHTML=cats.map((c,i)=>`<button type="button" id="f-${c.toLowerCase()}" aria-pressed="${i===0}">${c}</button>`).join('');
-const draw=sel=>{gal.innerHTML=art.filter(([n])=>sel==='All'||kind(n)===sel).map(([n,d,items])=>`<div class="group"><h3>${esc(n)}</h3>${d?`<p>${esc(d)}</p>`:''}<div class="gallery">${items.map(([f,t,m,s])=>{const cap=[t,m,s].filter(Boolean).join(', ');return `<figure><button type="button" aria-label="Enlarge ${esc(t)}"><img src="${A+f}" alt="${esc(t)}, ${esc(m)}" loading="lazy" data-cap="${esc('Gabriella A. Walsh. '+cap)}"></button><div class="label"><b>${esc(t)}</b>${esc([m,s].filter(Boolean).join(', '))}</div></figure>`}).join('')}</div></div>`).join('')};
+filters.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${esc(c)}</button>`).join('');
+const draw=sel=>{gal.innerHTML=art.filter(c=>sel==='All'||c[1]===sel).map(([n,,d,items])=>`<div class="group"><h3>${esc(n)}</h3>${d?`<p>${esc(d)}</p>`:''}<div class="gallery">${items.map(([f,t,m,s,note])=>{const cap=[t,m,s].filter(Boolean).join(', ');return `<figure><button type="button" aria-label="Enlarge ${esc(t)}"><img src="${A+f}" alt="${esc(t)}, ${esc(m)}" loading="lazy" data-cap="${esc('Gabriella A. Walsh. '+cap)}"></button><div class="label"><b>${esc(t)}</b>${esc([m,s].filter(Boolean).join(', '))}${note?`<span class="note">${esc(note)}</span>`:''}</div></figure>`}).join('')}</div></div>`).join('')};
 draw('All');
+document.getElementById('artCount').textContent=art.reduce((n,c)=>n+c[3].length,0);
 filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.textContent)});
 
 const box=document.getElementById('box'),bi=document.getElementById('boxImg'),bc=document.getElementById('boxCap');
